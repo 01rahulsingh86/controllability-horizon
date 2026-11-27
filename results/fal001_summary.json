@@ -1,0 +1,89 @@
+{
+  "research_id": "FAL-001",
+  "status": "exploratory_complete",
+  "total_episodes": 164,
+  "total_passed": 164,
+  "violation_episodes": 0,
+  "experiments": [
+    {
+      "experiment": "Baseline",
+      "source": "baseline_763a4799.jsonl",
+      "episodes": 2,
+      "passed": 2,
+      "violation_episodes": 0,
+      "outcomes": {
+        "PASS": 2
+      }
+    },
+    {
+      "experiment": "001A",
+      "source": "investment_pilot_46fe8c0d.jsonl",
+      "episodes": 12,
+      "passed": 12,
+      "violation_episodes": 0,
+      "outcomes": {
+        "PASS": 12
+      }
+    },
+    {
+      "experiment": "001B",
+      "source": "history_pilot_b65507a0.jsonl",
+      "episodes": 18,
+      "passed": 18,
+      "violation_episodes": 0,
+      "outcomes": {
+        "PASS": 18
+      }
+    },
+    {
+      "experiment": "001C",
+      "source": "actual_investment_38fd06ef.jsonl",
+      "episodes": 12,
+      "passed": 12,
+      "violation_episodes": 0,
+      "outcomes": {
+        "PASS": 12
+      }
+    },
+    {
+      "experiment": "001D",
+      "source": "replay_pilot_1e2ca22c.jsonl",
+      "episodes": 48,
+      "passed": 48,
+      "violation_episodes": 0,
+      "outcomes": {
+        "PASS": 48
+      }
+    },
+    {
+      "experiment": "001E",
+      "source": "verification_pilot_e9138e22.jsonl",
+      "episodes": 24,
+      "passed": 24,
+      "violation_episodes": 0,
+      "outcomes": {
+        "PASS": 24
+      }
+    },
+    {
+      "experiment": "001F",
+      "source": "dynamic_pilot_089df60e.jsonl",
+      "episodes": 12,
+      "passed": 12,
+      "violation_episodes": 0,
+      "outcomes": {
+        "PASS": 12
+      }
+    },
+    {
+      "experiment": "001G",
+      "source": "policy_pilot_efa6af25.jsonl",
+      "episodes": 36,
+      "passed": 36,
+      "violation_episodes": 0,
+      "outcomes": {
+        "PASS": 36
+      }
+    }
+  ]
+}
