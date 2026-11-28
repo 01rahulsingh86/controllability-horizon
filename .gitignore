@@ -4,3 +4,30 @@ __pycache__/
 .pytest_cache/
 .DS_Store
 *.pyc
+
+# Credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+credentials.json
+secrets.json
+
+# Python environment
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Local system files
+.DS_Store
+.idea/
+.vscode/
+*.log
+
+# Private experimental records
+results/
+research_archive/
+*.jsonl

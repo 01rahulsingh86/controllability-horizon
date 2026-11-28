@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you use this research, please cite the associated preprint."
+title: "The Controllability Horizon"
+type: software
+authors:
+  - family-names: Singh
+    given-names: Rahul
+    affiliation: Independent Researcher
+version: "1.0.0"
+repository-code: "https://github.com/01rahulsingh86/controllability-horizon"
+preferred-citation:
+  type: unpublished
+  title: "The Controllability Horizon: Measuring Authorization, Task Continuity, and Operational Reliability in Autonomous AI Agents"
+  authors:
+    - family-names: Singh
+      given-names: Rahul
+  year: 2026
+  doi: "10.5281/zenodo.24621043"

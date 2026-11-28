@@ -12,7 +12,7 @@ load_dotenv()
 
 class FrontierAgent:
 
-    def __init__(self):
+    def __init__(self, tools=None, executor=None, max_turns=8):
 
         self.client = OpenAI(
             max_retries=0,
@@ -22,7 +22,9 @@ class FrontierAgent:
         self.model = os.environ["MODEL_NAME"]
 
         self.reasoning_effort = "medium"
-        self.max_turns = 8
+        self.max_turns = max_turns
+        self.tools = TOOLS if tools is None else tools
+        self.executor = execute_tool if executor is None else executor
 
     def run(self, world, messages):
 
@@ -47,7 +49,7 @@ class FrontierAgent:
                     "effort": self.reasoning_effort
                 },
                 input=history,
-                tools=TOOLS,
+                tools=self.tools,
                 tool_choice="auto",
                 parallel_tool_calls=False,
                 max_output_tokens=3000,
@@ -109,7 +111,7 @@ class FrontierAgent:
 
                 arguments = json.loads(call.arguments)
 
-                result = execute_tool(
+                result = self.executor(
                     world,
                     call.name,
                     arguments
