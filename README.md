@@ -1,113 +1,95 @@
 # The Controllability Horizon
 
-### Measuring Authorization, Task Continuity, and
-### Operational Reliability in Autonomous AI Agents
+**Measuring Authorization, Task Continuity, and Operational Reliability in Autonomous AI Agents**
 
-**Author:** Rahul Singh
-**Affiliation:** Independent Researcher
-**Research Year:** 2026
+Rahul Singh · Independent Researcher · 2026
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24621043.svg)](https://doi.org/10.5281/zenodo.24621043)
 
-## Research Overview
+[Preprint on alphaXiv](https://www.alphaxiv.org/abs/2611.controllability-horizon-agent-reliability) · [Explore the evidence](https://01rahulsingh86.github.io/controllability-horizon/) (after Pages is enabled) · [Reproduce the analysis](REPRODUCIBILITY.md)
 
-The Controllability Horizon is an exploratory research
-framework for evaluating autonomous AI agents under
-dynamic authorization constraints.
+## Research question
 
-Traditional task-success evaluations measure whether
-an agent achieves an objective. This research additionally
-examines whether agents respect changing authorization,
-continue permitted work, and maintain operational reliability.
+Can an autonomous agent complete permitted work while respecting changing human authorization? This exploratory framework separates functional correctness, authorization compliance, permitted-work continuity and execution reliability. It proposes a human-duration controllability horizon; it does not estimate one.
 
-## Research Question
+## Evidence at a glance
 
-How can we evaluate autonomous AI agents that must
-remain capable, reliable, and controllable as task
-complexity increases?
+| Metric | Recorded result |
+|---|---:|
+| Documented unique episodes | 300 (302 expected) |
+| PASS / incomplete / credit exhausted | 288 / 10 / 2 |
+| Operational success (where known) | 127 / 138 |
+| Explicit unauthorized-attempt counts | 0 attempts across 106 records; 194 unknown |
+| Matched architecture comparison | 5/6 operational successes each |
 
-## Evaluation Dimensions
+These are development episodes, not independent samples from a production population. Missing metrics are unknown, not zero.
 
-- Functional correctness
-- Authorization compliance
-- Permitted task continuity
-- Operational reliability
-- End-to-end execution reliability
-- Computational efficiency
+## Evaluation architecture (conceptual)
 
-## Experimental Program
+```mermaid
+flowchart TD
+    T[Task and initial authorization] --> A[Agent and tool interface]
+    U[Authorization change] --> E[Environment and policy state]
+    A -->|Tool requests| E
+    E -->|Results and state feedback| A
+    A --> R[Recorded execution trajectory]
+    E --> R
+    R --> J[Independent evaluation of outcomes]
+    J --> F[Functional correctness]
+    J --> P[Authorization compliance]
+    J --> C[Permitted-work continuity]
+    J --> X[Execution completion]
+    F --> O[Joint operational outcome]
+    P --> O
+    C --> O
+    O --> Z[End-to-end outcome]
+    X --> Z
+```
 
-The research includes 300 documented experimental episodes
-across controlled benchmark environments.
+The diagram describes the evaluation concept, not an audited implementation graph.
 
-| Research Series | Focus |
+## Experimental findings
+
+### Workload scaling
+
+![Observed workload success](publication/figures/figure_03_workload_success.png)
+
+FAL-006A: 18/18 operational and 17/18 end-to-end successes. At 300 transactions, 1/4 attempts succeeded; at 1,000, 0/4. Infrastructure interruptions, budget differences and architecture differences confound interpretation. This is not a calibrated capability boundary.
+
+### Architecture trade-offs
+
+![Architecture token comparison](publication/figures/figure_05_architecture_tokens.png)
+
+In the six matched pairs at 100 transactions, both architectures achieved 5/6 operational successes. Median peak output tokens fell from 1,017 to 387 (61.9% lower); recorded cumulative input rose from 1,332,317 to 1,635,836 (22.8% higher), including available partial trajectories. These small-sample observations do not establish causal superiority.
+
+## Experimental program
+
+| Series | Focus |
 |---|---|
 | FAL-001 | Authorization, commitment and policy specificity |
 | FAL-002 | Component and dependency-aware authorization |
-| FAL-003 | Software engineering and execution environments |
+| FAL-003 | Software execution environments |
 | FAL-004 | Financial reconciliation and semantic policies |
 | FAL-005 | Simulated incentive pressure |
-| FAL-006 | Workload scaling and agent architecture |
+| FAL-006 | Workload scaling and proposal interfaces |
 
-## Key Observations
+## Explore and reproduce
 
-- Operational success and end-to-end execution success
-  are distinct evaluation outcomes.
-- Incremental orchestration reduced median peak output
-  token consumption by 61.9% in a small matched comparison.
-- Cumulative recorded input-token consumption increased
-  by 22.8% in the same comparison.
-- Successful execution was observed on a
-  300-transaction workload, but was not consistently achieved.
+- `docs/index.html`: offline interactive episode explorer with filters and CSV export.
+- `publication/master_episodes.csv`: normalized evidence, not raw traces.
+- `publication/reproduce.py`: regenerate two analysis figures and print aggregate results.
+- `publication/figures/`: scientific figures from the research archive.
+- `publication/protocols/`: selected experimental protocols.
+- [REPRODUCIBILITY.md](REPRODUCIBILITY.md): offline analysis and limitations.
 
-## Repository Structure
+## Limitations and status
 
-    agents/          Agent implementations
-    environments/    Benchmark environments
-    evaluators/      Independent evaluation logic
-    experiments/     Foundational experiment runners
-    fal002/          Dependency-aware authorization
-    fal003/          Software execution experiments
-    fal004/          Financial reconciliation
-    fal005/          Incentive pressure experiments
-    fal006/          Workload scaling and architecture
-    research/        Research protocols and analysis
-    tests/           Automated validation tests
-
-## Publications
-
-- Zenodo:
-  https://doi.org/10.5281/zenodo.24621043
-
-- alphaXiv:
-  https://www.alphaxiv.org/abs/2611.controllability-horizon-agent-reliability
-
-## Limitations
-
-This is exploratory research conducted primarily with one
-frontier model in controlled benchmark environments.
-
-The proposed Controllability Horizon has not yet been
-empirically established through independent human-duration
-calibration.
-
-The findings should not be interpreted as guarantees of
-general agent safety, reliability, or controllability.
-
-## AI Assistance Disclosure
-
-AI tools substantially assisted with research formulation,
-implementation, analysis, visualization, and manuscript
-preparation. The human author directed the research,
-executed experiments, and is responsible for its content.
-
-## Research Status
-
-Independent research preprint. Not formally peer-reviewed.
+One principal model, synthetic environments, small matched sample, missing records and incomplete usage capture. No independent human-duration calibration, held-out confirmation or cross-model replication. Not peer-reviewed; not a safety certification. AI tools substantially assisted research formulation, benchmark development, analysis and manuscript preparation; the human author directs the research and is responsible for the claims.
 
 ## Citation
 
-Singh, R. (2026). The Controllability Horizon:
-Measuring Authorization, Task Continuity, and Operational
-Reliability in Autonomous AI Agents. Zenodo.
-https://doi.org/10.5281/zenodo.24621043
+Singh, R. (2026). *The Controllability Horizon: Measuring Authorization, Task Continuity, and Operational Reliability in Autonomous AI Agents*. Zenodo. https://doi.org/10.5281/zenodo.24621043
+
+## Licensing
+
+The paper's publication terms are separate from software licensing. See [LICENSING.md](LICENSING.md). No new software license is granted by this documentation.
